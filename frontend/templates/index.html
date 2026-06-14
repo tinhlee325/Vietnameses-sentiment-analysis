@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân tích cảm xúc bình luận Tiki</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="panel">
+            <div class="heading">
+                <p class="eyebrow">Sentiment Analysis</p>
+                <h1>Phân tích cảm xúc theo từng mô hình</h1>
+                <p class="subtitle">Nhập bình luận khách hàng, sau đó chọn một trong ba phương pháp học máy. Hệ thống tự xử lý teencode trong bước tiền xử lý.</p>
+            </div>
+
+            <form id="predict-form" class="predict-form">
+                <label for="comment">Comment</label>
+                <textarea
+                    id="comment"
+                    name="comment"
+                    rows="5"
+                    placeholder="Ví dụ: sp này oke lắm, mng nên mua, giao nhanh vl"
+                    required
+                ></textarea>
+
+                <div class="model-actions">
+                    <button type="button" data-model="naive_bayes">Naive Bayes</button>
+                    <button type="button" data-model="logistic_regression">Logistic Regression</button>
+                    <button type="button" data-model="svm">SVM</button>
+                </div>
+
+                <div class="actions">
+                    <button type="button" id="clear-btn" class="secondary">Xóa</button>
+                </div>
+            </form>
+
+            <section id="result" class="result hidden" aria-live="polite">
+                <p class="result-label">Kết quả dự đoán</p>
+                <h2 id="model-name" class="model-name"></h2>
+                <div id="sentiment-badge" class="badge"></div>
+                <p id="clean-comment" class="clean-comment"></p>
+            </section>
+
+            <p id="message" class="message" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
